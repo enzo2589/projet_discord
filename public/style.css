@@ -1,0 +1,469 @@
+body {
+    margin: 0;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #313338;
+    color: #dbdee1;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+body.auth-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('https://cdn.discordapp.com/attachments/1110594892408012891/1110595029016506388/background.png');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Serveur Sidebar (Darkest) */
+.server-sidebar {
+    width: 72px;
+    background-color: #1e1f22;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 12px;
+    gap: 8px;
+}
+
+.server-icon {
+    width: 48px;
+    height: 48px;
+    background-color: #313338;
+    border-radius: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #dbdee1;
+    font-weight: 500;
+    font-size: 18px;
+    position: relative;
+}
+
+.server-icon img {
+    width: 30px;
+}
+
+.server-icon:hover {
+    background-color: #5865F2;
+    border-radius: 16px;
+    color: white;
+}
+
+.server-icon.active {
+    background-color: #5865F2;
+    border-radius: 16px;
+}
+
+.server-icon.active::before {
+    content: '';
+    position: absolute;
+    left: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 40px;
+    width: 4px;
+    background-color: white;
+    border-radius: 0 4px 4px 0;
+}
+
+.server-separator {
+    width: 32px;
+    height: 2px;
+    background-color: #35363c;
+    border-radius: 1px;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 240px;
+    background-color: #2b2d31;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 12px 16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    font-weight: 600;
+    color: white;
+    height: 48px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+.sidebar-header:hover {
+    background-color: #35373c;
+}
+
+.channel-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 8px;
+}
+
+.category-title {
+    color: #949ba4;
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin: 0 0 4px 8px;
+    display: flex;
+    align-items: center;
+}
+
+.channel {
+    padding: 6px 8px;
+    margin: 2px 0;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    color: #949ba4;
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.channel .hashtag {
+    font-size: 20px;
+    margin-right: 6px;
+    color: #80848e;
+    font-weight: 400;
+}
+
+.channel:hover {
+    background-color: #35373c;
+    color: #dbdee1;
+}
+
+.channel.active {
+    background-color: #404249;
+    color: white;
+}
+
+.new-channel-form {
+    margin-top: 15px;
+    padding: 0 8px;
+    display: flex;
+    gap: 5px;
+}
+
+.new-channel-form input {
+    flex: 1;
+    padding: 6px;
+    background: #1e1f22;
+    border: none;
+    color: #dbdee1;
+    border-radius: 4px;
+    font-size: 13px;
+    outline: none;
+}
+
+.new-channel-form button {
+    background: #5865F2;
+    border: none;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 28px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.new-channel-form button:hover {
+    background: #4752c4;
+}
+
+/* User Panel */
+.user-panel {
+    background-color: #232428;
+    padding: 0 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 52px;
+    box-sizing: border-box;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.user-info:hover {
+    background-color: #3f4147;
+}
+
+.user-info .avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-right: 8px;
+    position: relative;
+}
+
+.user-info .avatar img {
+    width: 100%;
+    height: 100%;
+}
+
+.user-info .username-wrap {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-info .username {
+    font-weight: 600;
+    font-size: 14px;
+    color: white;
+    line-height: 1.2;
+}
+
+.user-info .status {
+    font-size: 12px;
+    color: #949ba4;
+}
+
+.logout-btn {
+    color: #b5bac1;
+    text-decoration: none;
+    font-size: 16px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+.logout-btn:hover {
+    background-color: #3f4147;
+    color: #ed4245;
+}
+
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #313338;
+}
+
+.chat-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid #2b2d31;
+    font-weight: 600;
+    color: white;
+    height: 48px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+}
+
+.chat-header .hashtag {
+    font-size: 24px;
+    margin-right: 8px;
+    color: #80848e;
+    font-weight: 400;
+}
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.welcome-message {
+    margin: 16px 16px 32px 16px;
+}
+
+.welcome-message h1 {
+    color: white;
+    font-size: 32px;
+    margin: 0 0 8px 0;
+}
+
+.welcome-message p {
+    color: #949ba4;
+    margin: 0;
+}
+
+.message {
+    display: flex;
+    padding: 2px 16px 2px 72px;
+    position: relative;
+    margin-top: 17px;
+}
+
+.message:hover {
+    background-color: #2e3035;
+}
+
+.message.compact {
+    margin-top: 0;
+}
+
+.message .avatar {
+    position: absolute;
+    left: 16px;
+    top: 2px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.message .avatar img {
+    width: 100%;
+    height: 100%;
+}
+
+.message .avatar-spacer {
+    position: absolute;
+    left: 16px;
+    width: 40px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    font-size: 11px;
+    color: #949ba4;
+}
+
+.message:hover .avatar-spacer {
+    opacity: 1;
+}
+
+.message-content {
+    flex: 1;
+}
+
+.message-header {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 2px;
+}
+
+.message-header .author {
+    font-weight: 500;
+    color: white;
+    cursor: pointer;
+    margin-right: 8px;
+}
+.message-header .author:hover {
+    text-decoration: underline;
+}
+
+.message-header .date {
+    font-size: 0.75rem;
+    color: #949ba4;
+}
+
+.message .content {
+    color: #dbdee1;
+    line-height: 1.375rem;
+    word-break: break-word;
+}
+
+.message-input-container {
+    padding: 0 16px 24px 16px;
+}
+
+.message-input {
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: 8px;
+    border: none;
+    background-color: #383a40;
+    color: #dbdee1;
+    outline: none;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+/* Forms (Login/Register) */
+.form-container {
+    background-color: #313338;
+    padding: 32px;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    width: 480px;
+    box-sizing: border-box;
+}
+
+.form-container h2 {
+    text-align: center;
+    color: white;
+    margin-top: 0;
+    margin-bottom: 24px;
+    font-size: 24px;
+}
+
+.form-container input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    background-color: #1e1f22;
+    border: none;
+    color: #dbdee1;
+    border-radius: 3px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+.form-container button {
+    width: 100%;
+    padding: 10px;
+    background-color: #5865F2;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 16px;
+    transition: background-color 0.17s ease;
+}
+.form-container button:hover {
+    background-color: #4752c4;
+}
+
+.form-container a {
+    color: #00a8fc;
+    text-decoration: none;
+    font-size: 14px;
+}
+.form-container a:hover {
+    text-decoration: underline;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: transparent; 
+}
+::-webkit-scrollbar-thumb {
+    background: #1a1b1e; 
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #111214; 
+}

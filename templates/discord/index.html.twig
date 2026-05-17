@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discord Clone Symfony</title>
+    <link rel="stylesheet" href="{{ asset('style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Serveurs virtuels (purement décoratif pour faire "Discord") -->
+    <div class="server-sidebar">
+        <div class="server-icon active" title="Accueil">
+            <img src="https://assets-global.website-files.com/6257adef93867e50d84d30e2/636e0a6a49cf127bf92de1e2_icon_clyde_blurple_RGB.png" alt="Discord">
+        </div>
+        <div class="server-separator"></div>
+        <div class="server-icon" title="Mon Super Serveur">M</div>
+    </div>
+
+    <!-- Sidebar des salons -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            Le Serveur de {% if app.user %}{{ app.user.username }}{% else %}Visiteur{% endif %}
+        </div>
+        <div class="channel-list">
+            <h3 class="category-title">Salons textuels</h3>
+            {% for channel in channels %}
+                <a href="{{ path('app_discord_home', {'channel_id': channel.id}) }}" class="channel {% if current_channel and current_channel.id == channel.id %}active{% endif %}">
+                    <span class="hashtag">#</span> {{ channel.name }}
+                </a>
+            {% endfor %}
+            
+            <form action="{{ path('app_discord_new_channel') }}" method="POST" class="new-channel-form">
+                <input type="text" name="channel_name" placeholder="nouveau-salon" required>
+                <button type="submit">+</button>
+            </form>
+        </div>
+        <div class="user-panel">
+            <div class="user-info">
+                <div class="avatar">
+                    <img src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar">
+                </div>
+                <div class="username-wrap">
+                    <div class="username">{% if app.user %}{{ app.user.username }}{% else %}Non connecté{% endif %}</div>
+                    <div class="status">En ligne</div>
+                </div>
+            </div>
+            {% if app.user %}
+                <a href="{{ path('app_logout') }}" class="logout-btn" title="Déconnexion">✖</a>
+            {% else %}
+                <a href="{{ path('app_login') }}" class="logout-btn" title="Connexion" style="text-decoration:none;">→</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Contenu principal -->
+    <div class="main-content">
+        {% if current_channel %}
+            <div class="chat-header">
+                <span class="hashtag">#</span> {{ current_channel.name }}
+            </div>
+            <div class="messages" id="messages-container">
+                <div class="welcome-message">
+                    <h1>Bienvenue dans #{{ current_channel.name }} !</h1>
+                    <p>C'est le début du salon #{{ current_channel.name }}.</p>
+                </div>
+                
+                {% set last_user_id = null %}
+                {% set last_time = null %}
+                
+                {% for msg in messages %}
+                    {% set time_diff = last_time ? (msg.createdAt.timestamp - last_time.timestamp) : 999 %}
+                    {% set is_same_user = (msg.author.id == last_user_id and time_diff < 300) %}
+                    
+                    <div class="message {% if is_same_user %}compact{% endif %}">
+                        {% if not is_same_user %}
+                            <div class="avatar">
+                                <img src="https://cdn.discordapp.com/embed/avatars/{{ msg.author.id % 5 }}.png" alt="Avatar">
+                            </div>
+                        {% else %}
+                            <div class="avatar-spacer">
+                                <span class="time-hover">{{ msg.createdAt|date('H:i') }}</span>
+                            </div>
+                        {% endif %}
+                        
+                        <div class="message-content">
+                            {% if not is_same_user %}
+                                <div class="message-header">
+                                    <span class="author">{{ msg.author.username }}</span>
+                                    <span class="date">
+                                        {% if msg.createdAt|date('d/m/Y') == 'now'|date('d/m/Y') %}
+                                            Aujourd'hui à {{ msg.createdAt|date('H:i') }}
+                                        {% else %}
+                                            {{ msg.createdAt|date('d/m/Y H:i') }}
+                                        {% endif %}
+                                    </span>
+                                </div>
+                            {% endif %}
+                            <div class="content">{{ msg.content|nl2br }}</div>
+                        </div>
+                    </div>
+                    {% set last_user_id = msg.author.id %}
+                    {% set last_time = msg.createdAt %}
+                {% endfor %}
+            </div>
+            <div class="message-input-container">
+                <form action="{{ path('app_discord_new_message', {'id': current_channel.id}) }}" method="POST">
+                    <input type="text" name="content" class="message-input" placeholder="Envoyer un message dans #{{ current_channel.name }}" required autocomplete="off" autofocus {% if not app.user %}disabled placeholder="Connectez-vous pour parler"{% endif %}>
+                </form>
+            </div>
+        {% else %}
+            <div style="flex: 1; display: flex; justify-content: center; align-items: center; color: #949ba4; flex-direction: column; gap: 10px;">
+                <img src="https://discord.com/assets/1f0bfc0865d324c2587920a7d80c609b.png" alt="No channels" width="300">
+                <h2>Aucun salon textuel</h2>
+                <p>Créez un salon sur la gauche pour commencer à discuter !</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // Auto-scroll en bas de la page
+        const messagesContainer = document.getElementById('messages-container');
+        if (messagesContainer) {
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+    </script>
+</body>
+</html>
